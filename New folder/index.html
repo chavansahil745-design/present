@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class Attendance</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 15px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #28a745;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #218838;
+    }
+    .msg {
+      margin-top: 10px;
+      color: green;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Attendance</h2>
+    <input type="text" id="name" placeholder="Student Name" required />
+    <input type="text" id="class" placeholder="Class / Batch" required />
+    <button onclick="markAttendance()">Mark Present</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    function markAttendance() {
+      const name = document.getElementById('name').value;
+      const className = document.getElementById('class').value;
+
+      if (!name || !className) {
+        alert('Please fill all details');
+        return;
+      }
+
+      const date = new Date().toLocaleDateString();
+      const time = new Date().toLocaleTimeString();
+
+      // For now this only shows confirmation
+      document.getElementById('msg').innerText = 
+        `Present marked for ${name} on ${date} at ${time}`;
+
+      document.getElementById('name').value = '';
+      document.getElementById('class').value = '';
+    }
+  </script>
+</body>
+</html>
